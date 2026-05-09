@@ -1,0 +1,235 @@
+/* ================= HERO ================= */
+.about-hero {
+  height: 300px;
+  background: linear-gradient(90deg, #2bb7c9, #3fd0c9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.about-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.about-hero-content {
+  position: relative;
+  color: #ffffff;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.about-pill {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* ================= SECTIONS ================= */
+.about-section,
+.story-section {
+  padding: 80px 0;
+  background: #f4fffe;
+}
+
+.values-section,
+.why-section {
+  padding: 80px 0;
+  background: #e6f9f8;
+}
+
+/* ================= TEXT ================= */
+.about-big-text {
+  max-width: 900px;
+  margin: auto;
+  font-size: 17px;
+  color: #0f3d3e;
+  line-height: 1.8;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= VALUES & WHY ================= */
+.values-grid,
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.value-card,
+.why-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.value-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+/* ================= TEAM ================= */
+.team-section {
+  padding: 80px 0;
+  background: #f4fffe;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.team-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.team-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* ================= GET IN TOUCH STRIP ================= */
+.contact-strip {
+  background: linear-gradient(90deg, #2bb7c9, #3fd0c9);
+  padding: 25px 0;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.contact-item {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-title h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ================= ANIMATION ================= */
+.animate-about {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+
+.animate-about.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .contact-row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =====================================================
+   FOOTER SECTION
+===================================================== */
+
+.footer-section {
+  background: #2f3e4e;
+  color: #cfd8dc;
+  padding: 70px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+/* Brand */
+.footer-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Social */
+.footer-social {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: #ff5a5f;
+}
+
+/* Links */
+.footer-links h5 {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  display: block;
+  color: #cfd8dc;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ff5a5f;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding: 15px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+}

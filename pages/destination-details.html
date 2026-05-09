@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderHub</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/destination.css">
+    <link rel="stylesheet" href="../assets/css/destination-details.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="nav1 navbar navbar-expand-lg navbar-dark ">
+        <div class="container-fluid">
+
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../assets/images/logo.png" width="40" height="30" class="me-2 rounded">
+                WanderHub
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 ">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="destination.html">Destination</a></li>
+          <li class="nav-item"><a class="nav-link" href="package.html">Package</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center nav-icons">
+                    <a href="wishlist.html" class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-heart" viewBox="0 0 16 16">
+                            <path
+                                d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15" />
+                        </svg>
+                    </a>
+                    <a href="#" class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-person-circle" viewBox="0 0 16 16">
+                            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                            <path fill-rule="evenodd"
+                                d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <!-- HERO WRAPPER (REQUIRED FOR POSITIONING) -->
+    <section class="details-hero" id="heroSection">
+        <a href="destination.html" class="back-btn">← Back</a>
+
+        <div class="hero-content">
+            <span class="hero-location" id="heroLocation">📍 </span>
+            <h1 id="heroTitle"></h1>
+
+            <div class="hero-info">
+                <span>⭐ 4.9 (2,847 reviews)</span>
+                <span>📅 Best Time: Nov - Apr</span>
+                <span>🌍 Asia</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DESTINATION INFO SECTION ================= -->
+    <section class="destination-layout">
+        <div class="destination-left">
+            <section class="destination-info">
+
+                <!-- TAGS -->
+                <div id="packageTags" class="tag-list">
+                    <!-- Tags will be added dynamically from JS -->
+                </div>
+
+
+                <!-- ABOUT CARD -->
+                <div class="info-card">
+                    <h2 id="aboutTitle"></h2>
+                    <p id="aboutDesc"></p>
+
+                </div>
+
+                <!-- ACCOMMODATION CARD -->
+                <div class="info-card">
+                    <div class="card-header">
+                        <span class="star">★</span>
+                        <h2>Accommodation Class</h2>
+                    </div>
+
+                    <div class="rating-row">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">5 Star</span>
+                    </div>
+
+                    <p>
+                        Luxury accommodations with world-class amenities and exceptional service.
+                    </p>
+                </div>
+                <!-- ================= NEARBY PLACES ================= -->
+                <section class="info-card">
+                    <h2 class="section-title">
+                        <span class="icon">🏛</span> Nearby Places to Visit
+                    </h2>
+
+                    <div class="places-grid">
+                        <div class="place-item">📍 Jungfrau</div>
+                        <div class="place-item">📍 Lake Geneva</div>
+                        <div class="place-item">📍 Matterhorn</div>
+                        <div class="place-item">📍 Interlaken</div>
+                        <div class="place-item">📍 Lucerne</div>
+                        <div class="place-item">📍 Rhine Falls</div>
+
+
+                    </div>
+                </section>
+
+                <!-- ================= TRANSPORT ================= -->
+                <section class="info-card">
+                    <h2 class="section-title">
+                        <span class="icon">🚌</span> Transport & Connectivity
+                    </h2>
+
+                    <div class="transport-grid">
+                        <div class="transport-card">
+                            <h4>🚌 Bus Station</h4>
+                            <p>Zurich Bus Station</p>
+                            <span>2 km</span>
+
+                        </div>
+
+                        <div class="transport-card">
+                            <h4>🚆 Rail Station</h4>
+                            <p>Zurich Hauptbahnhof</p>
+                            <span>1 km</span>
+
+                        </div>
+
+                        <div class="transport-card">
+                            <h4>✈ Airport</h4>
+                            <p>Zurich Airport</p>
+                            <span>10 km</span>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= BEST TIME TO VISIT ================= -->
+                <section class="info-card">
+                    <h2 class="section-title">
+                        <span class="icon">☂</span> Best Time to Visit
+                    </h2>
+
+                    <p>
+                        The ideal time to visit Switzerland is during
+                        <strong>Jun - Sep</strong>
+                        . During this period, you'll experience
+                        the best weather conditions for sightseeing and outdoor activities.
+                    </p>
+                </section>
+
+            </section>
+
+            <!-- ================= PACKAGES ================= -->
+            <section class="package-section">
+                <h2 class="package-title"></h2>
+
+
+                <div class="package-card">
+                    <div class="package-img">
+                        <img id="packageImage" alt="Package Image">
+
+                        <label class="package-heart">
+                            <input type="checkbox">
+                            <span class="heart-icon"></span>
+                        </label>
+
+
+
+                    </div>
+
+                    <div class="package-content">
+
+                        <h3></h3>
+                        <p class="package-location"></p>
+
+
+                        <p class="package-desc" id="packageDesc"></p>
+
+
+                        <div class="package-tags" id="packageCardTags"></div>
+
+
+                        <div class="package-footer">
+                            <div class="package-price">
+                                <strong id="packagePrice"></strong>
+                                <span id="packageOldPrice"></span>
+
+                            </div>
+
+                            <button class="package-btn" onclick="openPackageDetails()">
+                                View Details →
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+
+        <!-- RIGHT CONTENT -->
+        <div class="destination-right">
+
+            <!-- PRICE CARD -->
+            <div class="price-card">
+                <h4>Starting From</h4>
+                <h2></h2>
+                <p class="per-person">per person</p>
+
+                <button class="btn-primary" id="bookNowBtn">
+                    Book Now
+                </button>
+                <button class="btn-outline" id="addToWishlistBtn">♡ Add to Wishlist</button>
+            </div>
+
+            <!-- QUICK FACTS CARD -->
+            <div class="facts-card">
+                <h4>Quick Facts</h4>
+
+                <ul class="facts-list">
+                    <li><span></span><strong></strong></li>
+                    <li><span></span><strong></strong></li>
+                    <li><span></span><strong></strong></li>
+                    <li><span></span><strong></strong></li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SUBSCRIBE SECTION ================= -->
+    <section class="subscribe-section">
+        <div class="container subscribe-box">
+            <div class="subscribe-text">
+                <h3>Subscribe for Best Deals</h3>
+                <p>Get exclusive offers and travel inspiration delivered to your inbox</p>
+            </div>
+
+            <form class="subscribe-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">
+                    ✉ Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer-section">
+        <div class="container footer-grid">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    ✈ WanderHub
+                </div>
+                <p>
+                    Your trusted partner for unforgettable travel experiences.
+                    Discover destinations, book flights, and create memories that last a lifetime.
+                </p>
+
+                <div class="footer-social">
+                    <a href="#">f</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">in</a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-links">
+                <h5>Company</h5>
+                <a href="about.html">About Us</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-links">
+                <h5>Support</h5>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+                <a href="#">Live Chat</a>
+            </div>
+
+            <!-- Destinations -->
+            <div class="footer-links">
+                <h5>Destinations</h5>
+                <a href="#">Maldives</a>
+                <a href="#">Bali</a>
+                <a href="#">Dubai</a>
+                <a href="#">Thailand</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 WanderHub. All rights reserved.
+        </div>
+    </footer>
+    <!-- ================= WORLD TOUR END ================= -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/data/destination-data.js"></script>
+    <script src="../assets/data/packages-data.js"></script>
+    <script src="../assets/js/destination-details.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | WanderHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Login CSS -->
+  <link rel="stylesheet" href="../assets/css/login.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<section class="login-section">
+  <div class="login-card">
+
+    <div class="login-header">
+      <h3>Welcome to WanderHub</h3>
+      <p>Login to continue your journey</p>
+    </div>
+
+    <form id="loginForm">
+
+      <!-- NAME ROW -->
+      <div class="name-row">
+        <div>
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="First name" required>
+        </div>
+
+        <div>
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Last name" required>
+        </div>
+      </div>
+
+      <!-- MOBILE ROW -->
+      <div class="mb-3">
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="Enter mobile number" required>
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="login-footer">
+      <a href="../index.html">← Back to Home</a>
+    </div>
+
+  </div>
+</section>
+
+<script src="../assets/js/login.js"></script>
+</body>
+</html>

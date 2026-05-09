@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Wishlist | WanderHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Wishlist CSS -->
+  <link rel="stylesheet" href="../assets/css/wishlist.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="nav1 navbar navbar-expand-lg navbar-dark ">
+    <div class="container-fluid">
+
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="../assets/images/logo.png" width="40" height="30" class="me-2 rounded">
+        WanderHub
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 ">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destination.html">Destination</a></li>
+          <li class="nav-item"><a class="nav-link" href="package.html">Package</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center nav-icons">
+          <a href="wishlist.html" class="nav-icon ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart"
+              viewBox="0 0 16 16">
+              <path
+                d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15" />
+            </svg>
+          </a>
+          <!-- PROFILE BUTTON -->
+          <button class="nav-icon" type="button" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas"
+            aria-controls="profileOffcanvas">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-person-circle" viewBox="0 0 16 16">
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+              <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8
+      m8-7a7 7 0 0 0-5.468 11.37
+      C3.242 11.226 4.805 10 8 10
+      s4.757 1.225 5.468 2.37
+      A7 7 0 0 0 8 1" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+<!-- ================= PROFILE OFFCANVAS ================= -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="profileOffcanvas">
+
+        <!-- HEADER -->
+        <div class="offcanvas-header" style="background:linear-gradient(90deg,#2bb7c9,#3fd0c9);color:#fff;">
+            <h5 class="offcanvas-title">My Account</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <!-- BODY -->
+        <div class="offcanvas-body">
+
+            <!-- USER INFO -->
+            <div class="text-center mb-4">
+                <div style="font-size:42px;">👤</div>
+                <h6 id="offcanvasUsername">Guest User</h6>
+                <p style="font-size:13px;color:#7a9e9b;">
+                    Welcome to WanderHub
+                </p>
+            </div>
+
+            <!-- MENU -->
+            <ul class="list-unstyled">
+
+                <li class="mb-2">
+                    <a href="#" class="offcanvas-link">👤 My Profile</a>
+                </li>
+
+                <li class="mb-2">
+                    <a href="wishlist.html" class="offcanvas-link">❤️ Wishlist</a>
+                </li>
+
+                <li class="mb-2">
+                    <a href="about.html" class="offcanvas-link">ℹ About Us</a>
+                </li>
+
+                <hr>
+
+                <!-- LOGIN -->
+                <li id="loginLink">
+                    <a href="login.html" class="offcanvas-link text-success">
+                        🔐 Login
+                    </a>
+                </li>
+
+                <!-- LOGOUT -->
+                <li id="logoutLink" class="d-none">
+                    <a href="#" class="offcanvas-link text-danger">
+                        🚪 Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+
+  <!-- HERO -->
+  <section class="wishlist-hero">
+    <div class="container text-center">
+      <h1>My Wishlist</h1>
+      <p>Your saved travel packages</p>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="wishlist-section">
+    <div class="container">
+
+      <div id="wishlistGrid" class="wishlist-grid"></div>
+
+      <div id="wishlistEmpty" class="wishlist-empty">
+        ❤️ Your wishlist is empty<br>
+        Click the heart icon to save packages
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-section">
+    <div class="container footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          ✈ WanderHub
+        </div>
+        <p>
+          Your trusted partner for unforgettable travel experiences.
+          Discover destinations, book flights, and create memories that last a lifetime.
+        </p>
+
+        <div class="footer-social">
+          <a href="#">f</a>
+          <a href="#">📷</a>
+          <a href="#">🐦</a>
+          <a href="#">in</a>
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-links">
+        <h5>Company</h5>
+        <a href="about.html">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+
+      <!-- Support -->
+      <div class="footer-links">
+        <h5>Support</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+        <a href="#">Live Chat</a>
+      </div>
+
+      <!-- Destinations -->
+      <div class="footer-links">
+        <h5>Destinations</h5>
+        <a href="#">Maldives</a>
+        <a href="#">Bali</a>
+        <a href="#">Dubai</a>
+        <a href="#">Thailand</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 WanderHub. All rights reserved.
+    </div>
+  </footer>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/wishlist.js"></script>
+<script src="../assets/js/script.js"></script>
+
+  
+</body>
+
+</html>

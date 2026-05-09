@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip | WanderHub</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fa-solid fa-paper-plane me-2"></i>WanderHub</a>
+            <button class="navbar-toggler border-0" type="button">
+                <span class="fa-solid fa-bars"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container booking-section">
+        <div class="row">
+            
+            <div class="col-lg-7">
+                
+                <div class="custom-card p-4">
+                    <h4 class="form-section-title">Traveler Details</h4>
+                    <form id="bookingForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+                                    <label for="fullName">Full Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                                    <label for="email">Email Address</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="tel" class="form-control" id="phone" placeholder="+1 234..." required>
+                                    <label for="phone">Phone Number</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="travelDate" required>
+                                    <label for="travelDate">Travel Date</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="custom-card p-4">
+                    <h4 class="form-section-title">Trip Preferences</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="travelers" value="1" min="1" max="20">
+                                <label for="travelers">Number of Travelers</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="roomType">
+                                    <option value="standard" selected>Standard Room (Base Price)</option>
+                                    <option value="luxury">Luxury Suite (+ ₹10000/night)</option>
+                                    <option value="family">Family Suite (+ ₹500/person/night)</option>
+                                </select>
+                                <label for="roomType">Room Preference</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-card p-0">
+                    <div class="accordion accordion-flush" id="itineraryAccordion"></div>
+                </div>
+
+                <div class="custom-card p-4">
+                    <h4 class="form-section-title">Payment Method</h4>
+                    <div class="payment-selection">
+                        <div class="payment-option">
+                            <label class="d-flex align-items-center">
+                                <input type="radio" name="payment" value="card" checked>
+                                <span class="ms-3"><i class="fa-regular fa-credit-card me-2"></i> Credit / Debit Card</span>
+                            </label>
+                            <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" width="30">
+                        </div>
+                        <div class="payment-option">
+                            <label class="d-flex align-items-center">
+                                <input type="radio" name="payment" value="upi">
+                                <span class="ms-3"><i class="fa-solid fa-mobile-screen-button me-2"></i> UPI / GPay</span>
+                            </label>
+                        </div>
+                        <div class="payment-option">
+                            <label class="d-flex align-items-center">
+                                <input type="radio" name="payment" value="later">
+                                <span class="ms-3"><i class="fa-regular fa-clock me-2"></i> Book Now, Pay Later</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" onclick="document.getElementById('bookingForm').requestSubmit()" class="btn btn-gradient btn-lg mt-4 shadow-sm">
+                        Confirm & Pay <span id="btnAmount">₹0</span>
+                    </button>
+                    <p class="text-center text-muted small mt-3"><i class="fa-solid fa-lock me-1"></i> SSL Secure Payment</p>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+                <div class="custom-card summary-card">
+                    
+                    <div class="package-image-container">
+                        <img id="pkgImage" src="" alt="Package" class="package-image">
+                        <div class="package-badge"><i class="fa-solid fa-star text-warning me-1"></i><span id="pkgRating"></span></div>
+                    </div>
+                    
+                    <div class="summary-details">
+                        <h3 id="pkgName" class="summary-title">Loading...</h3>
+                        <p class="location-text"><i class="fa-solid fa-location-dot me-1"></i> <span id="pkgLocation"></span></p>
+                        
+                        <div class="mb-4">
+                            <span class="info-pill"><i class="fa-regular fa-clock"></i> <span id="pkgDuration"></span></span>
+                            <span class="info-pill"><i class="fa-solid fa-hotel"></i> <span id="pkgHotel"></span></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="text-uppercase small fw-bold text-muted mb-2">Inclusions</h6>
+                            <div id="pkgInclusions" class="d-flex flex-wrap gap-2">
+                                </div>
+                        </div>
+
+                        <hr class="my-4" style="opacity: 0.1;">
+
+                        <div class="input-group input-group-promo mb-4">
+                            <input type="text" class="form-control" id="promoCode" placeholder="Enter Promo Code">
+                            <button class="btn" type="button" onclick="applyPromo()">Apply</button>
+                        </div>
+                        <div id="promoMessage" class="small mb-3"></div>
+
+                        <div class="price-section">
+                            <div class="price-row">
+                                <span>Base Price (<span id="summaryTravelers">1</span>x)</span>
+                                <span id="summaryBasePrice">₹0</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Room Surcharge</span>
+                                <span id="summaryRoomPrice">₹0</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Taxes & GST (5%)</span>
+                                <span id="summaryTax">₹0</span>
+                            </div>
+                            <div class="price-row text-success" id="discountRow" style="display:none;">
+                                <span>Discount</span>
+                                <span id="summaryDiscount">-₹0</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>Total Payable</span>
+                                <span id="summaryTotal">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <div class="modal-body">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Booking Confirmed!</h3>
+                    <p class="text-muted mb-4">Your trip to <span id="modalDest"></span> is confirmed. A confirmation email has been sent to <span id="modalEmail"></span>.</p>
+                    <p class="h5 fw-bold text-dark mb-4">Order ID: #WH-<span id="modalId"></span></p>
+                    <button type="button" class="btn btn-gradient w-100" data-bs-dismiss="modal" onclick="window.location.reload()">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/data/destination-data.js"></script>
+<script src="../assets/js/book.js"></script>
+
+
+
+</body>
+</html>

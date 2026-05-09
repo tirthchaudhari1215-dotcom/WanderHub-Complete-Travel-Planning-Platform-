@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - WanderHub</title>
+    
+    <!-- Fonts: Poppins (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Brand Colors */
+            --primary-start: #2bb7c9;
+            --primary-end: #3fd0c9;
+            --accent: #ff5a5f;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f4fffe;
+            --bg-card: #ffffff;
+            --shadow-soft: 0 20px 40px -5px rgba(43, 183, 201, 0.15);
+            --shadow-hover: 0 25px 50px -12px rgba(43, 183, 201, 0.25);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            /* Subtle background pattern */
+            background-image: radial-gradient(#e6f9f8 1px, transparent 1px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleCheck {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(63, 208, 201, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(63, 208, 201, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(63, 208, 201, 0); }
+        }
+
+        /* Main Card Container */
+        .confirmation-card {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 580px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            padding: 48px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Top Accent Line */
+        .confirmation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-bottom: 32px;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            animation: scaleCheck 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s forwards,
+                       pulseGlow 2s infinite 1s;
+            transform: scale(0); /* Start hidden for animation */
+            opacity: 0;
+            animation-fill-mode: forwards; 
+        }
+
+        /* Fix opacity for the icon animation fill mode */
+        .icon-wrapper {
+             opacity: 1; /* Reset for the keyframe to take over properly */
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtext {
+            font-size: 16px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Booking Details Section */
+        .details-section {
+            margin-bottom: 32px;
+        }
+
+        .details-text {
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .secondary-text {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* Highlight Note */
+        .highlight-box {
+            background-color: #fdf2f2; /* Very light accent tint */
+            border: 1px solid rgba(255, 90, 95, 0.1);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+
+        .highlight-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .highlight-icon {
+            color: var(--accent);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .highlight-text {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Help Section */
+        .help-section {
+            margin-bottom: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .help-text {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .support-link {
+            color: var(--primary-start);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .support-link:hover {
+            color: var(--primary-end);
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            max-width: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(43, 183, 201, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(43, 183, 201, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-gray);
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-start);
+            color: var(--primary-start);
+            background-color: white;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .confirmation-card {
+                padding: 32px 20px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .icon-wrapper {
+                width: 64px;
+                height: 64px;
+                font-size: 24px;
+            }
+            
+            .highlight-box {
+                flex-direction: column;
+                text-align: center;
+                border-left: 1px solid rgba(255, 90, 95, 0.1);
+                border-top: 4px solid var(--accent);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="confirmation-card">
+        <!-- 1. Success Hero Section -->
+        <div class="hero-section">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h1>Booking Confirmed!</h1>
+            <p class="hero-subtext">Thank you for choosing WanderHub.<br>Your journey begins now.</p>
+        </div>
+
+        <!-- 2. Booking Confirmation Message -->
+        <div class="details-section">
+            <p class="details-text">
+                Your booking details have been successfully sent to your registered email address.
+            </p>
+            <p class="secondary-text">
+                Please check your inbox (and spam folder) for complete trip details, invoice, and next steps.
+            </p>
+        </div>
+
+        <!-- 3. Eye-Catching Highlight Note -->
+        <div class="highlight-box">
+            <div class="highlight-icon">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="highlight-text">
+                All booking details, itinerary, and payment confirmation have been emailed to you.
+            </div>
+        </div>
+
+        <!-- 4. Help & Support Section -->
+        <div class="help-section">
+            <p class="help-text">If you have any questions or require assistance, our team is always happy to help.</p>
+            <a href="mailto:support@wanderhub.com" class="support-link">support@wanderhub.com</a>
+        </div>
+
+        <!-- 5. Action Buttons -->
+        <div class="action-buttons">
+            <a href="../index.html" class="btn btn-primary" onclick="simulateRedirect()">Go to Home Page</a>
+        </div>
+    </main>
+
+    <script>
+        // Simple script to handle redirect simulation for the demo
+        function simulateRedirect() {
+            // In a real app, this would go to index.html
+            // For this preview, we just show a console message
+            console.log("Redirecting to Homepage...");
+        }
+    
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get("email");
+    const order = params.get("order");
+
+    if (email) {
+        document.querySelector(".secondary-text").innerText =
+            `A confirmation email has been sent to ${email}`;
+    }
+
+    if (order) {
+        console.log("Order ID:", order);
+    }
+
+    </script>
+</body>
+</html>
